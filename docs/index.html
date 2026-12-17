@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ipfs.filebase.io https://dweb.link https://ipfs.io https://indexer.poidh.xyz; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Harbor | poidh for smart accounts</title>
+<meta name="description" content="Fund a poidh draft from a MetaMask smart account on Base. Pick a winner and verify the NFT in that same account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harbor | poidh for smart accounts">
+<meta property="og:description" content="One address from first deposit to final NFT. Built for poidh bounty 1608.">
+<meta property="og:image" content="https://mrbuho-o.github.io/poidh-harbor/cover.png">
+<meta property="og:url" content="https://mrbuho-o.github.io/poidh-harbor/">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body><main>
+<header><div class="logo"><b>&#9875;&#xfe0e;</b> Harbor</div><div class="flex"><small class="network">Base</small><button id="connect">Connect wallet</button></div></header>
+<div id="identity" hidden></div>
+<section class="hero">
+<div><small>poidh &nbsp; / &nbsp; Smart accounts</small>
+<h1>Launch a bounty.<br>Keep the proof.</h1>
+<p>Fund a draft with your MetaMask smart account. The winning NFT lands at the very same address.</p>
+</div>
+<img src="harbor.svg" alt="An orange sailboat passing a striped lighthouse">
+</section>
+<nav><button id="create" aria-pressed="true">New bounty</button><button id="manage" aria-pressed="false">My bounties</button></nav>
+<section id="launch" class="panel">
+<div class="between"><label for="url">Draft link</label><button class="link" id="example">Use example</button></div>
+<div class="line"><input id="url" type="url" placeholder="https://poidh.xyz/d/..." autocomplete="off" spellcheck="false"><button id="load">Load draft &rarr;</button></div>
+<div class="hint">Paste a Base draft from <a target="_blank" rel="noopener" href="https://poidh.xyz/ideas">poidh Ideas &#8599;</a>. Preview it before connecting.</div>
+<div id="review"></div>
+</section>
+<section class="panel" id="portfolio" hidden>
+<div class="between"><h2>Issued by this wallet</h2><button class="link" id="refresh">Refresh</button></div>
+<div id="mine">Connect your smart account to see its bounties.</div>
+<div id="focus"></div>
+</section>
+<div id="status" role="status" aria-live="polite" hidden></div>
+<div id="receipt" hidden></div>
+<div class="steps">
+<article><small>01 &nbsp; Import</small><p>Harbor checks the draft against its IPFS address. Read the text and verify the ETH amount.</p></article>
+<article><small>02 &nbsp; Fund</small><p>Send ETH directly to poidh V3. You pay Base gas. No approvals, application fee or new delegation.</p></article>
+<article><small>03 &nbsp; Award</small><p>Review claims, confirm a winner or start a vote. Check NFT ownership on Base.</p></article>
+</div>
+<details><summary>Which wallets work?</summary>
+<p>Use an existing MetaMask smart account on Base with the supported EIP-7702 delegation. You need ETH for gas and a wallet that sends direct transactions. Select the account in your wallet first. Regular accounts, Safe and relayed creation are unsupported.</p>
+<p>poidh requires the issuer to originate the creation transaction. A delegated account can originate it directly and still run contract code when called. Harbor checks that code and the NFT receiver before enabling actions. It never requests an upgrade.</p>
+<p>Anyone can publish a draft. The content check binds the text to its link, without authenticating the author. All onchain text is public. Read each wallet prompt carefully.</p></details>
+<footer><a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608 &#8599;</a><a href="https://basescan.org/address/0x5555fa783936c260f77385b4e153b9725fef1719">Contract</a><a href="https://github.com/mrbuho-O/poidh-harbor">Source &amp; tests</a></footer>
+</main>
+<dialog id="dialog"><h2 id="action"></h2><div id="summary"></div><div class="between"><button class="link" id="back">Go back</button><button id="send">Review in wallet</button></div></dialog>
+</body></html>
